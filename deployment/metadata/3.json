@@ -1,0 +1,32 @@
+{
+  "name": "42 · Rose Agate",
+  "description": "A slab of brushed rose agate with burnt mineral edges, catalogued by the small card at its feet. From 42 Materia: strange textured materials forming the number 42, displayed as museum art.",
+  "image": "ipfs://bafybeiblyu3bd6rbzoy4gcdtwerrrei44vkmrihbjhvybrobkfejlpizl4/3.jpg",
+  "artist": "epesnel",
+  "attributes": [
+    {
+      "trait_type": "Artist",
+      "value": "epesnel"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "42 Materia"
+    },
+    {
+      "trait_type": "Title",
+      "value": "Rose Agate"
+    },
+    {
+      "trait_type": "Material",
+      "value": "Banded agate"
+    },
+    {
+      "trait_type": "Palette",
+      "value": "Rose, amber, sky blue"
+    },
+    {
+      "trait_type": "Display",
+      "value": "Rod with exhibit card"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "42 · Lichen Glass",
+  "description": "Translucent resin in violet, cobalt and rose, crusted with grey lichen-like mineral growth and balanced on a thin steel rod. From 42 Materia: strange textured materials forming the number 42, displayed as museum art.",
+  "image": "ipfs://bafybeiblyu3bd6rbzoy4gcdtwerrrei44vkmrihbjhvybrobkfejlpizl4/0.jpg",
+  "artist": "epesnel",
+  "attributes": [
+    {
+      "trait_type": "Artist",
+      "value": "epesnel"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "42 Materia"
+    },
+    {
+      "trait_type": "Title",
+      "value": "Lichen Glass"
+    },
+    {
+      "trait_type": "Material",
+      "value": "Resin and mineral crust"
+    },
+    {
+      "trait_type": "Palette",
+      "value": "Violet, cobalt, rose"
+    },
+    {
+      "trait_type": "Display",
+      "value": "Steel rod stand"
+    }
+  ]
+}

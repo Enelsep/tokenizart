@@ -1,0 +1,32 @@
+{
+  "name": "42 · Faded Fresco",
+  "description": "Chalky pastel resin, cracked and weathered, where mint and lilac give way to a vermilion stain. From 42 Materia: strange textured materials forming the number 42, displayed as museum art.",
+  "image": "ipfs://bafybeiblyu3bd6rbzoy4gcdtwerrrei44vkmrihbjhvybrobkfejlpizl4/4.jpg",
+  "artist": "epesnel",
+  "attributes": [
+    {
+      "trait_type": "Artist",
+      "value": "epesnel"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "42 Materia"
+    },
+    {
+      "trait_type": "Title",
+      "value": "Faded Fresco"
+    },
+    {
+      "trait_type": "Material",
+      "value": "Chalk resin"
+    },
+    {
+      "trait_type": "Palette",
+      "value": "Mint, lilac, vermilion"
+    },
+    {
+      "trait_type": "Display",
+      "value": "Weathered concrete plinth"
+    }
+  ]
+}

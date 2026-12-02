@@ -1,0 +1,32 @@
+{
+  "name": "42 · Slag Blush",
+  "description": "Thick blush and coral paint stretched over a hard black core, the 2 erupting into iridescent burnt slag. From 42 Materia: strange textured materials forming the number 42, displayed as museum art.",
+  "image": "ipfs://bafybeiblyu3bd6rbzoy4gcdtwerrrei44vkmrihbjhvybrobkfejlpizl4/1.jpg",
+  "artist": "epesnel",
+  "attributes": [
+    {
+      "trait_type": "Artist",
+      "value": "epesnel"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "42 Materia"
+    },
+    {
+      "trait_type": "Title",
+      "value": "Slag Blush"
+    },
+    {
+      "trait_type": "Material",
+      "value": "Paint and oxidized slag"
+    },
+    {
+      "trait_type": "Palette",
+      "value": "Blush, coral, oil-slick black"
+    },
+    {
+      "trait_type": "Display",
+      "value": "White plinth"
+    }
+  ]
+}

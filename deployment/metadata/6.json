@@ -1,0 +1,32 @@
+{
+  "name": "42 · Holographic Rag",
+  "description": "Torn layers of tissue, felt and resin; a holographic film flares across the curve of the 2. From 42 Materia: strange textured materials forming the number 42, displayed as museum art.",
+  "image": "ipfs://bafybeiblyu3bd6rbzoy4gcdtwerrrei44vkmrihbjhvybrobkfejlpizl4/6.jpg",
+  "artist": "epesnel",
+  "attributes": [
+    {
+      "trait_type": "Artist",
+      "value": "epesnel"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "42 Materia"
+    },
+    {
+      "trait_type": "Title",
+      "value": "Holographic Rag"
+    },
+    {
+      "trait_type": "Material",
+      "value": "Tissue, felt and resin"
+    },
+    {
+      "trait_type": "Palette",
+      "value": "Slate, rose, holographic"
+    },
+    {
+      "trait_type": "Display",
+      "value": "Black steel stand"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "42 · Nacre Veil",
+  "description": "Pearlescent membranes, thin as a jellyfish, folding coral and lavender light into the shape of 42. From 42 Materia: strange textured materials forming the number 42, displayed as museum art.",
+  "image": "ipfs://bafybeiblyu3bd6rbzoy4gcdtwerrrei44vkmrihbjhvybrobkfejlpizl4/2.jpg",
+  "artist": "epesnel",
+  "attributes": [
+    {
+      "trait_type": "Artist",
+      "value": "epesnel"
+    },
+    {
+      "trait_type": "Collection",
+      "value": "42 Materia"
+    },
+    {
+      "trait_type": "Title",
+      "value": "Nacre Veil"
+    },
+    {
+      "trait_type": "Material",
+      "value": "Pearlescent membrane"
+    },
+    {
+      "trait_type": "Palette",
+      "value": "Coral, lavender, pearl"
+    },
+    {
+      "trait_type": "Display",
+      "value": "Disc base on plinth"
+    }
+  ]
+}
