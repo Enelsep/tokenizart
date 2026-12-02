@@ -6,6 +6,12 @@ solc_version = "0.8.30"
 optimizer = true
 optimizer_runs = 200
 
+# The deploy and mint scripts live in ../deployment and ../mint (required repository layout)
+allow_paths = ["../deployment", "../mint"]
+# Deploy reads the metadata CID and saves the contract address; Mint reads that address
+# (the folder, not the file: forge cannot match a permission on a file that does not exist yet)
+fs_permissions = [{ access = "read-write", path = "../deployment" }]
+
 remappings = [
     "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
     "forge-std/=lib/forge-std/src/",
