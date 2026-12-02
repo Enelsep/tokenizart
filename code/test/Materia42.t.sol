@@ -15,14 +15,19 @@ contract NonReceiver {
     }
 }
 
-/// @dev A malicious receiver that calls mint() again while receiving its first token
+/// @dev A receiver that calls mint() a second time while receiving its first token
 contract ReentrantMinter is ERC721Holder {
+    bool private hasReentered;
+
     function mintFrom(Materia42 collection) external {
         collection.mint();
     }
 
     function onERC721Received(address, address, uint256, bytes memory) public override returns (bytes4) {
-        Materia42(msg.sender).mint();
+        if (!hasReentered) {
+            hasReentered = true;
+            Materia42(msg.sender).mint();
+        }
         return this.onERC721Received.selector;
     }
 }
@@ -68,8 +73,13 @@ contract Materia42Test is Test {
         assertEq(collection.ownerOf(0), alice);
         assertEq(collection.ownerOf(1), bob);
         assertEq(collection.balanceOf(alice), 1);
-        assertTrue(collection.hasMinted(alice));
         assertEq(collection.nextTokenId(), 2);
+    }
+
+    function test_Mint_SameWalletCanMintSeveralTokens() public {
+        assertEq(mintAs(alice), 0);
+        assertEq(mintAs(alice), 1);
+        assertEq(collection.balanceOf(alice), 2);
     }
 
     function test_Mint_EmitsTransferFromZeroAddress() public {
@@ -78,32 +88,14 @@ contract Materia42Test is Test {
         mintAs(alice);
     }
 
-    function test_Mint_RevertsOnSecondMintFromSameWallet() public {
-        mintAs(alice);
-        vm.prank(alice);
-        vm.expectRevert(abi.encodeWithSelector(Materia42.AlreadyMinted.selector, alice));
-        collection.mint();
-    }
-
-    function test_Mint_RevertsEvenAfterTransferringTheFirstToken() public {
-        mintAs(alice);
-        vm.prank(alice);
-        collection.transferFrom(alice, bob, 0);
-        // Alice holds nothing anymore, but she already used her mint
-        assertEq(collection.balanceOf(alice), 0);
-
-        vm.prank(alice);
-        vm.expectRevert(abi.encodeWithSelector(Materia42.AlreadyMinted.selector, alice));
-        collection.mint();
-    }
-
     function test_Mint_RevertsAfterMaxSupply() public {
         for (uint256 i = 0; i < collection.MAX_SUPPLY(); i++) {
-            mintAs(makeAddr(string.concat("collector", vm.toString(i))));
+            mintAs(alice);
         }
+        assertEq(collection.balanceOf(alice), 7);
         assertEq(collection.nextTokenId(), 7);
 
-        vm.prank(alice);
+        vm.prank(bob);
         vm.expectRevert(Materia42.MaxSupplyReached.selector);
         collection.mint();
     }
@@ -112,17 +104,18 @@ contract Materia42Test is Test {
         NonReceiver nonReceiver = new NonReceiver();
         vm.expectRevert(abi.encodeWithSelector(IERC721Errors.ERC721InvalidReceiver.selector, address(nonReceiver)));
         nonReceiver.mintFrom(collection);
-        // The failed mint is rolled back, so token 0 is still available and the wallet can retry
+        // The failed mint is rolled back, so token 0 is still available
         assertEq(collection.nextTokenId(), 0);
-        assertFalse(collection.hasMinted(address(nonReceiver)));
     }
 
-    function test_Mint_ReentrancyCannotMintTwice() public {
-        ReentrantMinter attacker = new ReentrantMinter();
-        // The nested mint() sees hasMinted == true and reverts, which reverts the whole transaction
-        vm.expectRevert(abi.encodeWithSelector(Materia42.AlreadyMinted.selector, address(attacker)));
-        attacker.mintFrom(collection);
-        assertEq(collection.nextTokenId(), 0);
+    function test_Mint_ReentrancyGetsNextIdWithoutOverwriting() public {
+        ReentrantMinter reentrantMinter = new ReentrantMinter();
+        reentrantMinter.mintFrom(collection);
+        // The nested mint() received token 1, token 0 was not minted twice
+        assertEq(collection.ownerOf(0), address(reentrantMinter));
+        assertEq(collection.ownerOf(1), address(reentrantMinter));
+        assertEq(collection.balanceOf(address(reentrantMinter)), 2);
+        assertEq(collection.nextTokenId(), 2);
     }
 
     // ---------- Metadata ----------
@@ -171,14 +164,15 @@ contract Materia42Test is Test {
 
     // ---------- Fuzz ----------
 
-    /// @dev Whoever the caller is (except contracts without a receiver), they get exactly one token
-    function testFuzz_Mint_OnePerWallet(address minter) public {
+    /// @dev Any wallet (except contracts without a receiver) can mint any number of tokens up to MAX_SUPPLY
+    function testFuzz_Mint_AnyWalletAnyAmount(address minter, uint256 amount) public {
         vm.assume(minter != address(0) && minter.code.length == 0);
-        assertEq(mintAs(minter), 0);
-        assertEq(collection.ownerOf(0), minter);
+        amount = bound(amount, 1, collection.MAX_SUPPLY());
 
-        vm.prank(minter);
-        vm.expectRevert(abi.encodeWithSelector(Materia42.AlreadyMinted.selector, minter));
-        collection.mint();
+        for (uint256 i = 0; i < amount; i++) {
+            assertEq(mintAs(minter), i);
+            assertEq(collection.ownerOf(i), minter);
+        }
+        assertEq(collection.balanceOf(minter), amount);
     }
 }

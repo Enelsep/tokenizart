@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Mints the next 42 Materia token on Sepolia to the given keystore account (one token per wallet).
+# Mints the next 42 Materia token on Sepolia to the given keystore account.
 # Usage: ./mint/mint.sh [keystore account, default "deployer"] [extra forge options...]
 # Requires SEPOLIA_RPC_URL in code/.env and a deployed contract (deployment/contract_address.txt).
 # The keystore password is read from pass.txt at the repository root if it exists, otherwise forge asks for it.

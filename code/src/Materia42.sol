@@ -8,9 +8,9 @@ import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 /// @author epesnel
 /// @notice ERC-721 collection of 7 artworks: strange textured materials forming the number 42,
 ///         displayed as museum art. Images and metadata are stored on IPFS.
-/// @dev Token N's metadata lives at `<baseURI>N.json`. Anyone can mint, one token per wallet,
-///      until MAX_SUPPLY is reached. There is no admin role: nobody can change the base URI,
-///      mint for someone else or move tokens they do not own.
+/// @dev Token N's metadata lives at `<baseURI>N.json`. Anyone can mint until MAX_SUPPLY is reached.
+///      There is no admin role: nobody can change the base URI, mint for someone else
+///      or move tokens they do not own.
 contract Materia42 is ERC721 {
     using Strings for uint256;
 
@@ -23,35 +23,27 @@ contract Materia42 is ERC721 {
     /// @notice Token id that the next call to `mint` will create (also the number of tokens minted so far)
     uint256 public nextTokenId;
 
-    /// @notice Whether a wallet already used its single mint (stays true after the token is transferred away)
-    mapping(address wallet => bool) public hasMinted;
-
     /// @dev IPFS folder holding the metadata files, e.g. "ipfs://<CID>/". Set once in the constructor.
     string private _metadataBaseURI;
 
     /// @notice Thrown when all MAX_SUPPLY tokens have been minted
     error MaxSupplyReached();
 
-    /// @notice Thrown when `wallet` tries to mint a second token
-    error AlreadyMinted(address wallet);
-
     /// @param metadataBaseURI IPFS folder of the metadata, ending with a slash
     constructor(string memory metadataBaseURI) ERC721("42 Materia", "MAT42") {
         _metadataBaseURI = metadataBaseURI;
     }
 
-    /// @notice Mints the next artwork of the collection to the caller. Each wallet can mint only once.
+    /// @notice Mints the next artwork of the collection to the caller
     /// @dev Tokens are minted in order (0, 1, 2...) so token N always matches image N.
     ///      `_safeMint` refuses contracts that cannot receive ERC-721 tokens.
     /// @return tokenId Id of the newly minted token
     function mint() external returns (uint256 tokenId) {
         tokenId = nextTokenId;
         if (tokenId >= MAX_SUPPLY) revert MaxSupplyReached();
-        if (hasMinted[msg.sender]) revert AlreadyMinted(msg.sender);
 
         // Update state before the external call made by _safeMint (checks-effects-interactions),
-        // so a receiving contract cannot re-enter mint() to get a second token
-        hasMinted[msg.sender] = true;
+        // so a receiving contract that re-enters mint() gets the next id instead of the same one
         nextTokenId = tokenId + 1;
         _safeMint(msg.sender, tokenId);
     }

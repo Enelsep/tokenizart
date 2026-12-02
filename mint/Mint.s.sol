@@ -4,7 +4,7 @@ pragma solidity ^0.8.24;
 import {Script, console} from "forge-std/Script.sol";
 import {Materia42} from "src/Materia42.sol";
 
-/// @notice Mints the next 42 Materia token to the wallet running the script (one per wallet)
+/// @notice Mints the next 42 Materia token to the wallet running the script
 /// @dev Run through mint/mint.sh. Reads the contract address saved by the deploy script.
 contract MintMateria42 is Script {
     string constant CONTRACT_ADDRESS_FILE = "../deployment/contract_address.txt";
