@@ -11,9 +11,29 @@ const errorMessage = (error: unknown) => (error instanceof BaseError ? error.sho
 
 type Collection = Awaited<ReturnType<typeof loadCollection>>
 
+// Remembers that the visitor disconnected, so the wallet is not reconnected automatically on reload.
+// Browser storage can be unavailable (e.g. private mode): the page then simply forgets the choice.
+const DISCONNECTED_KEY = 'materia42-disconnected'
+const isMarkedDisconnected = () => {
+  try {
+    return localStorage.getItem(DISCONNECTED_KEY) === 'true'
+  } catch {
+    return false
+  }
+}
+const markDisconnected = (disconnected: boolean) => {
+  try {
+    if (disconnected) localStorage.setItem(DISCONNECTED_KEY, 'true')
+    else localStorage.removeItem(DISCONNECTED_KEY)
+  } catch {
+    // Nothing to do: the choice just won't survive a reload
+  }
+}
+
 function App() {
   const [collection, setCollection] = useState<Collection>()
   const [account, setAccount] = useState<Address>()
+  const [isWalletMenuOpen, setIsWalletMenuOpen] = useState(false)
   const [isMinting, setIsMinting] = useState(false)
   const [status, setStatus] = useState<{ text: string; link?: string }>()
 
@@ -29,7 +49,9 @@ function App() {
   useEffect(() => {
     const provider = getInjectedProvider()
     if (!provider) return
-    const onAccountsChanged = (accounts: Address[]) => setAccount(accounts[0])
+    const onAccountsChanged = (accounts: Address[]) => {
+      if (!isMarkedDisconnected()) setAccount(accounts[0])
+    }
     provider.request({ method: 'eth_accounts' }).then(onAccountsChanged)
     provider.on('accountsChanged', onAccountsChanged)
     return () => provider.removeListener('accountsChanged', onAccountsChanged)
@@ -43,10 +65,25 @@ function App() {
     }
     try {
       const [address] = await createWallet(provider).requestAddresses()
+      markDisconnected(false)
       setAccount(address)
       setStatus(undefined)
     } catch (error) {
       setStatus({ text: errorMessage(error) })
+    }
+  }
+
+  async function disconnectWallet() {
+    markDisconnected(true)
+    setAccount(undefined)
+    setIsWalletMenuOpen(false)
+    setStatus(undefined)
+    // Injected wallets have no standard "disconnect": revoke the site's permission where supported (MetaMask),
+    // and ignore wallets that do not implement it
+    try {
+      await getInjectedProvider()?.request({ method: 'wallet_revokePermissions', params: [{ eth_accounts: {} }] })
+    } catch {
+      // Unsupported by this wallet: the page is disconnected anyway
     }
   }
 
@@ -84,9 +121,22 @@ function App() {
   return (
     <main className="museum">
       <nav className="top-bar">
-        <button className="button" onClick={connectWallet} disabled={account !== undefined}>
-          {account ? shortAddress(account) : 'Connect wallet'}
-        </button>
+        {account ? (
+          <div className="wallet">
+            <button className="button" onClick={() => setIsWalletMenuOpen(!isWalletMenuOpen)} aria-expanded={isWalletMenuOpen}>
+              {shortAddress(account)}
+            </button>
+            {isWalletMenuOpen && (
+              <div className="wallet-menu">
+                <button onClick={disconnectWallet}>Disconnect wallet</button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <button className="button" onClick={connectWallet}>
+            Connect wallet
+          </button>
+        )}
       </nav>
 
       <header className="hero">

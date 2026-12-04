@@ -1,32 +1,26 @@
-# React + TypeScript + Vite
+# 42Materia Museum — minting website
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A single page that shows the 7 artworks of the 42 Materia collection and lets a visitor mint the next one.
 
-Currently, two official plugins are available:
+- Reads the contract on Sepolia directly (`nextTokenId`, `MAX_SUPPLY`, `ownerOf`, `tokenURI`), so the gallery works without a wallet.
+- Connects Phantom (EVM) or any wallet that provides `window.ethereum`, switches it to Sepolia, and calls `mint()`.
+- Loads the metadata and images from IPFS through the Pinata gateway.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Built with React, Vite and [viem](https://viem.sh).
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```sh
+npm install
+npm run dev       # development server
+npm run build     # production build in dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+| File | Role |
+|---|---|
+| `src/config.ts` | contract address, metadata CID, the part of the ABI the site uses |
+| `src/chain.ts` | Sepolia connection, loading the collection state and metadata |
+| `src/App.tsx` | wallet connection, minting, gallery |
+| `src/index.css` | styles |
+
+Optional: `VITE_SEPOLIA_RPC_URL` in a `.env` file to read the chain through your own RPC instead of the public default.
+
+See [the usage guide](../documentation/usage_guide.md) for the full walkthrough.
