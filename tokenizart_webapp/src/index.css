@@ -1,0 +1,184 @@
+:root {
+  --background: #000;
+  --text: #ece8e4;
+  --muted: #8a8580;
+  --line: #2a2826;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--background);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.museum {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.button {
+  font: inherit;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--text);
+  color: var(--background);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* A connected wallet button stays readable */
+.top-bar .button:disabled {
+  opacity: 1;
+  border-color: var(--line);
+}
+
+.hero {
+  text-align: center;
+  margin: 72px 0 48px;
+}
+
+.hero h1 {
+  font-family: Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6em;
+  color: var(--muted);
+}
+
+.mint-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 88px;
+}
+
+.counter {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.status {
+  margin: 0;
+  max-width: 520px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.loading {
+  text-align: center;
+  color: var(--muted);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 88px 64px;
+}
+
+.artwork {
+  margin: 0;
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Soft glow: a blurred, saturated copy of the artwork behind it */
+.glow {
+  filter: blur(40px) saturate(1.6);
+  opacity: 0.45;
+  transform: scale(0.95);
+  transition: opacity 0.4s;
+}
+
+.artwork:hover .glow {
+  opacity: 0.75;
+}
+
+.art {
+  border-radius: 2px;
+}
+
+.unminted .art {
+  filter: grayscale(1) brightness(0.35);
+}
+
+.unminted .glow {
+  opacity: 0;
+}
+
+figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 20px;
+}
+
+.title {
+  font-family: Didot, 'Bodoni 72', 'Bodoni MT', Georgia, serif;
+  font-size: 1.15rem;
+}
+
+.label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: 96px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
